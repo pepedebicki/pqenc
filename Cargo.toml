@@ -7,7 +7,7 @@ description = "Learning CLI for post-quantum file encryption (ML-KEM-768 + AES-2
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-ml-kem = { version = "0.2", features = ["zeroize"] }
+ml-kem = { version = "0.2", features = ["zeroize", "deterministic"] }
 aes-gcm = "0.10"
 hkdf = "0.12"
 sha2 = "0.10"
