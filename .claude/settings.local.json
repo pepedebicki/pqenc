@@ -62,7 +62,10 @@
       "Bash(./target/release/pqenc.exe --version)",
       "Bash(./target/release/pqenc.exe --help)",
       "Bash(C:/Users/debic/Documents/projekte/pqenc/target/release/pqenc.exe decrypt *)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Bash(git remote *)",
+      "Bash(git branch *)",
+      "Bash(git push *)"
     ],
     "additionalDirectories": [
       "C:\\cygwin64\\bin"
