@@ -3,12 +3,12 @@
 
 use pqenc::archive;
 use pqenc::crypto::{dem, kdf, kem};
-use pqenc::format::{FLAG_IS_ARCHIVE, HEADER_LEN, Header, SALT_LEN, TAG_LEN};
+use pqenc::format::{Header, FLAG_IS_ARCHIVE, HEADER_LEN, SALT_LEN, TAG_LEN};
 use pqenc::key;
-use pqenc::{ALGO_ML_KEM_768_AES256_GCM, Error, MAGIC};
+use pqenc::{Error, ALGO_ML_KEM_768_AES256_GCM, MAGIC};
 
-use rand::RngCore;
 use rand::rngs::OsRng;
+use rand::RngCore;
 use std::fs;
 use tempfile::tempdir;
 

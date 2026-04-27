@@ -1,6 +1,6 @@
 //! Key-derivation functions: HKDF-SHA256 + Argon2id.
 
-use crate::{ARGON2_CONTEXT, HKDF_INFO, Result, error::Error};
+use crate::{error::Error, Result, ARGON2_CONTEXT, HKDF_INFO};
 use argon2::{Algorithm, Argon2, Params, Version};
 use hkdf::Hkdf;
 use sha2::Sha256;
@@ -37,8 +37,7 @@ pub fn derive_aes_key_nonce(shared_secret: &[u8], salt: &[u8; 32]) -> DerivedKey
 
 /// Argon2id parameters per spec §7: m = 19 MiB, t = 2, p = 1.
 pub fn argon2_params() -> Params {
-    Params::new(19 * 1024, 2, 1, Some(32))
-        .expect("hard-coded Argon2 params are well-formed")
+    Params::new(19 * 1024, 2, 1, Some(32)).expect("hard-coded Argon2 params are well-formed")
 }
 
 /// Derive a 32-byte seed from a passphrase via Argon2id.

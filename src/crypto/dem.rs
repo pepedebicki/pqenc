@@ -2,8 +2,8 @@
 
 use crate::{Error, Result};
 use aes_gcm::{
-    Aes256Gcm, Nonce,
     aead::{Aead, KeyInit},
+    Aes256Gcm, Nonce,
 };
 
 /// Encrypt `plaintext` with AES-256-GCM. Returns `ciphertext || 16-byte tag`.

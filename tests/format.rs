@@ -1,9 +1,9 @@
 //! Header / `.pqe` format integration tests beyond the inline unit-tests.
 
 use pqenc::format::{
-    FLAG_IS_ARCHIVE, HEADER_LEN, Header, KEM_CT_LEN, NONCE_LEN, SALT_LEN, TAG_LEN,
+    Header, FLAG_IS_ARCHIVE, HEADER_LEN, KEM_CT_LEN, NONCE_LEN, SALT_LEN, TAG_LEN,
 };
-use pqenc::{ALGO_ML_KEM_768_AES256_GCM, Error, MAGIC};
+use pqenc::{Error, ALGO_ML_KEM_768_AES256_GCM, MAGIC};
 
 fn fixture(payload_len: u64, flags: u8) -> Header {
     Header {
@@ -24,7 +24,7 @@ fn header_roundtrip_via_public_api() {
     assert_eq!(buf.len(), HEADER_LEN);
     assert_eq!(&buf[..4], MAGIC);
     // Append fake payload + tag so length-sanity check passes.
-    buf.extend_from_slice(&vec![0xAB; 123 + TAG_LEN]);
+    buf.extend_from_slice(&[0xAB; 123 + TAG_LEN]);
 
     let (parsed, rest) = Header::parse(&buf).unwrap();
     assert_eq!(parsed, h);

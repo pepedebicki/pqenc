@@ -7,16 +7,16 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::Parser;
-use rand::RngCore;
 use rand::rngs::OsRng;
+use rand::RngCore;
 
 use pqenc::archive;
 use pqenc::cli::{Cli, Cmd, DecryptArgs, EncryptArgs, InspectArgs, KeygenArgs};
 use pqenc::crypto::{dem, kdf, kem};
-use pqenc::explain::{Explainer, format_inspect};
-use pqenc::format::{self, FLAG_IS_ARCHIVE, HEADER_LEN, Header, TAG_LEN};
+use pqenc::explain::{format_inspect, Explainer};
+use pqenc::format::{self, Header, FLAG_IS_ARCHIVE, HEADER_LEN, TAG_LEN};
 use pqenc::key;
-use pqenc::{ALGO_ML_KEM_768_AES256_GCM, Error, Result};
+use pqenc::{Error, Result, ALGO_ML_KEM_768_AES256_GCM};
 
 fn main() -> ExitCode {
     let cli = match Cli::try_parse() {
@@ -78,8 +78,8 @@ fn with_ext(stem: &Path, ext: &str) -> PathBuf {
 }
 
 fn prompt_passphrase_twice() -> Result<String> {
-    let pw =
-        rpassword::prompt_password("Passphrase: ").map_err(|e| Error::Key(format!("read passphrase: {e}")))?;
+    let pw = rpassword::prompt_password("Passphrase: ")
+        .map_err(|e| Error::Key(format!("read passphrase: {e}")))?;
     let pw2 = rpassword::prompt_password("Passphrase (again): ")
         .map_err(|e| Error::Key(format!("read passphrase: {e}")))?;
     if pw != pw2 {
@@ -96,7 +96,10 @@ fn keygen(a: KeygenArgs) -> Result<()> {
         refuse_existing(&pub_path, a.force)?;
         let pw = prompt_passphrase_twice()?;
         let (pk, _sk) = key::derive_keypair_from_passphrase(&pw)?;
-        atomic_write(&pub_path, key::write_public(&pk, Some("from-password")).as_bytes())?;
+        atomic_write(
+            &pub_path,
+            key::write_public(&pk, Some("from-password")).as_bytes(),
+        )?;
         eprintln!("wrote {}", pub_path.display());
         return Ok(());
     }
@@ -105,10 +108,17 @@ fn keygen(a: KeygenArgs) -> Result<()> {
     refuse_existing(&sec_path, a.force)?;
 
     let (pk, sk) = kem::keygen();
-    let passphrase = if a.password { Some(prompt_passphrase_twice()?) } else { None };
+    let passphrase = if a.password {
+        Some(prompt_passphrase_twice()?)
+    } else {
+        None
+    };
 
     atomic_write(&pub_path, key::write_public(&pk, None).as_bytes())?;
-    atomic_write(&sec_path, key::write_secret(&sk, passphrase.as_deref())?.as_bytes())?;
+    atomic_write(
+        &sec_path,
+        key::write_secret(&sk, passphrase.as_deref())?.as_bytes(),
+    )?;
     eprintln!("wrote {}\nwrote {}", pub_path.display(), sec_path.display());
     Ok(())
 }
@@ -233,7 +243,10 @@ fn decrypt(a: DecryptArgs) -> Result<()> {
         x.kv("shared_secret", "32 bytes (not shown)");
         x.step(3, 4, "HKDF-SHA256");
         let nonce_match = derived.nonce == header.nonce;
-        x.kv("derived_nonce_matches_header", if nonce_match { "yes" } else { "no" });
+        x.kv(
+            "derived_nonce_matches_header",
+            if nonce_match { "yes" } else { "no" },
+        );
         x.step(4, 4, "AES-256-GCM decrypt");
         x.kv("aead_input", format!("{} bytes", aead.len()));
     }

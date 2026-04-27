@@ -4,7 +4,11 @@ use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
 #[derive(Parser, Debug)]
-#[command(name = "pqenc", version, about = "Post-quantum file encryption (ML-KEM-768 + AES-256-GCM)")]
+#[command(
+    name = "pqenc",
+    version,
+    about = "Post-quantum file encryption (ML-KEM-768 + AES-256-GCM)"
+)]
 pub struct Cli {
     #[command(subcommand)]
     pub cmd: Cmd,

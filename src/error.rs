@@ -54,10 +54,7 @@ mod tests {
         assert_eq!(Error::OutputExists.exit_code(), 1);
         assert_eq!(Error::DecryptionFailed.exit_code(), 2);
         assert_eq!(Error::UnsupportedAlgo(0xFF).exit_code(), 2);
-        assert_eq!(
-            Error::Io(std::io::Error::other("x")).exit_code(),
-            3
-        );
+        assert_eq!(Error::Io(std::io::Error::other("x")).exit_code(), 3);
     }
 
     #[test]

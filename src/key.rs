@@ -3,10 +3,10 @@
 
 use crate::crypto::{dem, kdf, kem};
 use crate::{Error, Result};
-use base64::Engine;
 use base64::engine::general_purpose::STANDARD as B64;
-use rand::RngCore;
+use base64::Engine;
 use rand::rngs::OsRng;
+use rand::RngCore;
 use zeroize::Zeroize;
 
 const PUB_BEGIN: &str = "-----BEGIN PQENC PUBLIC KEY-----";
@@ -136,10 +136,12 @@ fn unwrap_secret(blob: &[u8], passphrase: &str) -> Result<Vec<u8>> {
 /// `deterministic` feature, we instead seed a CSPRNG (`StdRng` =
 /// ChaCha12) with the 32-byte Argon2 output and call the regular
 /// `generate`. Result is fully deterministic in the passphrase.
-pub fn derive_keypair_from_passphrase(passphrase: &str) -> Result<(kem::PublicKey, kem::SecretKey)> {
+pub fn derive_keypair_from_passphrase(
+    passphrase: &str,
+) -> Result<(kem::PublicKey, kem::SecretKey)> {
     use ml_kem::EncodedSizeUser;
-    use rand::SeedableRng;
     use rand::rngs::StdRng;
+    use rand::SeedableRng;
 
     let salt = b"pqenc-v1-seed-sa"; // 16 B literal — deterministic per design
     let seed = kdf::derive_seed_from_passphrase(passphrase.as_bytes(), salt)?;

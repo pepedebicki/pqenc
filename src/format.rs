@@ -15,7 +15,7 @@
 //! | 1148| N    | AEAD_CT          |
 //! | …+N | 16   | AEAD_TAG         |
 
-use crate::{ALGO_ML_KEM_768_AES256_GCM, Error, MAGIC, Result};
+use crate::{Error, Result, ALGO_ML_KEM_768_AES256_GCM, MAGIC};
 
 pub const KEM_CT_LEN: usize = 1088;
 pub const NONCE_LEN: usize = 12;
@@ -121,7 +121,7 @@ mod tests {
         let mut buf = Vec::new();
         h.write(&mut buf);
         // Append fake payload + tag of length payload_len + TAG_LEN.
-        buf.extend_from_slice(&vec![0xAA; 42 + TAG_LEN]);
+        buf.extend_from_slice(&[0xAA; 42 + TAG_LEN]);
         let (parsed, rest) = Header::parse(&buf).unwrap();
         assert_eq!(parsed, h);
         assert_eq!(rest.len(), 42 + TAG_LEN);
@@ -133,7 +133,7 @@ mod tests {
         let h = sample();
         let mut buf = Vec::new();
         h.write(&mut buf);
-        buf.extend_from_slice(&vec![0; 100]);
+        buf.extend_from_slice(&[0; 100]);
         buf[0] = b'X';
         match Header::parse(&buf) {
             Err(Error::Format(_)) => {}
@@ -146,7 +146,7 @@ mod tests {
         let h = sample();
         let mut buf = Vec::new();
         h.write(&mut buf);
-        buf.extend_from_slice(&vec![0; 100]);
+        buf.extend_from_slice(&[0; 100]);
         buf[4] = 0x99;
         match Header::parse(&buf) {
             Err(Error::UnsupportedAlgo(0x99)) => {}

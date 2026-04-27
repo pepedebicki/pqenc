@@ -7,9 +7,9 @@
 use crate::{Error, Result};
 use ml_kem::kem::{Decapsulate, Encapsulate};
 use ml_kem::{
-    EncodedSizeUser, KemCore, MlKem768,
     array::Array,
     kem::{DecapsulationKey, EncapsulationKey},
+    EncodedSizeUser, KemCore, MlKem768,
 };
 use rand::rngs::OsRng;
 use zeroize::{Zeroize, ZeroizeOnDrop};
@@ -100,10 +100,9 @@ pub fn keygen() -> (PublicKey, SecretKey) {
 /// Returns the 1088-byte ciphertext + the 32-byte shared secret.
 pub fn encapsulate(pk: &PublicKey) -> Result<([u8; CIPHERTEXT_LEN], SharedSecret)> {
     let mut rng = OsRng;
-    let (ct, ss) = pk
-        .0
-        .encapsulate(&mut rng)
-        .map_err(|_| Error::Key("KEM encapsulation failed".into()))?;
+    let (ct, ss) =
+        pk.0.encapsulate(&mut rng)
+            .map_err(|_| Error::Key("KEM encapsulation failed".into()))?;
     let mut ct_out = [0u8; CIPHERTEXT_LEN];
     ct_out.copy_from_slice(ct.as_slice());
     let mut ss_out = [0u8; SHARED_SECRET_LEN];
@@ -114,9 +113,10 @@ pub fn encapsulate(pk: &PublicKey) -> Result<([u8; CIPHERTEXT_LEN], SharedSecret
 /// Decapsulate `ct` using `sk`. Failure is mapped to [`Error::DecryptionFailed`]
 /// to avoid leaking the failure cause.
 pub fn decapsulate(sk: &SecretKey, ct: &[u8; CIPHERTEXT_LEN]) -> Result<SharedSecret> {
-    let arr: Array<u8, _> =
-        Array::try_from(&ct[..]).map_err(|_| Error::DecryptionFailed)?;
-    let ss = sk.0.decapsulate(&arr).map_err(|_| Error::DecryptionFailed)?;
+    let arr: Array<u8, _> = Array::try_from(&ct[..]).map_err(|_| Error::DecryptionFailed)?;
+    let ss =
+        sk.0.decapsulate(&arr)
+            .map_err(|_| Error::DecryptionFailed)?;
     let mut ss_out = [0u8; SHARED_SECRET_LEN];
     ss_out.copy_from_slice(ss.as_slice());
     Ok(SharedSecret(ss_out))
