@@ -55,7 +55,14 @@
       "Bash(git -c user.email=dev@local -c user.name=dev commit -m \"chore: cargo init scaffold with crypto deps\")",
       "Read(//c/Users/debic/.cargo/registry/src/**)",
       "PowerShell(. .\\\\setenv.ps1)",
-      "PowerShell(cargo test --lib 2>&1)"
+      "PowerShell(cargo test --lib 2>&1)",
+      "Bash(winget install *)",
+      "PowerShell(cmd.exe /c \"`\"C:\\\\Program Files \\(x86\\)\\\\Microsoft Visual Studio\\\\2022\\\\BuildTools\\\\VC\\\\Auxiliary\\\\Build\\\\vcvars64.bat`\" && cd /d C:\\\\Users\\\\debic\\\\Documents\\\\projekte\\\\pqenc && cargo build --release\" 2>&1)",
+      "PowerShell(cmd.exe /c \"`\"C:\\\\Program Files \\(x86\\)\\\\Microsoft Visual Studio\\\\2022\\\\BuildTools\\\\VC\\\\Auxiliary\\\\Build\\\\vcvars64.bat`\" >nul && cd /d C:\\\\Users\\\\debic\\\\Documents\\\\projekte\\\\pqenc && cargo test --all 2>&1\")",
+      "Bash(./target/release/pqenc.exe --version)",
+      "Bash(./target/release/pqenc.exe --help)",
+      "Bash(C:/Users/debic/Documents/projekte/pqenc/target/release/pqenc.exe decrypt *)",
+      "Bash(git commit -m ' *)"
     ],
     "additionalDirectories": [
       "C:\\cygwin64\\bin"

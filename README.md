@@ -26,6 +26,29 @@ cargo build --release
 
 MSRV: Rust 1.75. No C toolchain or external build dependencies required.
 
+### Windows note
+
+On Windows the `windows-msvc` Rust target needs Visual Studio 2022 Build Tools
+with the C++ workload (provides `link.exe` and the Windows SDK). Install once
+with:
+
+```
+winget install Microsoft.VisualStudio.2022.BuildTools `
+  --override "--wait --quiet --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+
+Then in any new PowerShell session, dot-source `setenv.ps1` to import the MSVC
+environment and switch rustup to `stable-msvc`:
+
+```
+. .\setenv.ps1
+cargo build --release
+```
+
+The `windows-gnu` target (default on some rustup installs) additionally needs
+a working MinGW with `dlltool.exe`; using MSVC is the path of least resistance
+on Windows.
+
 ---
 
 ## Usage
