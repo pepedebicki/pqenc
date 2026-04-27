@@ -19,7 +19,19 @@ use pqenc::key;
 use pqenc::{ALGO_ML_KEM_768_AES256_GCM, Error, Result};
 
 fn main() -> ExitCode {
-    let cli = Cli::parse();
+    let cli = match Cli::try_parse() {
+        Ok(c) => c,
+        Err(e) => {
+            // Help/version → exit 0; any other parse error → exit 1 (spec §5.6).
+            use clap::error::ErrorKind;
+            let kind = e.kind();
+            let _ = e.print();
+            return match kind {
+                ErrorKind::DisplayHelp | ErrorKind::DisplayVersion => ExitCode::from(0),
+                _ => ExitCode::from(1),
+            };
+        }
+    };
     match run(cli) {
         Ok(()) => ExitCode::from(0),
         Err(e) => {
