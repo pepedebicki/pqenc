@@ -1,0 +1,1 @@
+$env:PATH = "C:\Users\debic\.cargo\bin;C:\Users\debic\.rustup\toolchains\stable-x86_64-pc-windows-gnu\bin;C:\Users\debic\.rustup\toolchains\stable-x86_64-pc-windows-gnu\lib\rustlib\x86_64-pc-windows-gnu\bin\self-contained;C:\cygwin64\bin;C:\Windows\System32;C:\Windows"
